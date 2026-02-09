@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hilton Deliveries</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:white;
+}
+
+/* PROMO */
+
+.promo-container{position:relative;}
+.promo{width:100%;display:block;}
+
+.zone{
+position:absolute;
+cursor:pointer;
+}
+
+.login1{top:6%;left:5%;width:38%;height:6%;}
+.open{top:6%;right:5%;width:45%;height:6%;}
+.search{top:52%;left:5%;width:90%;height:8%;}
+.login2{top:62%;left:24%;width:25%;height:6%;}
+.location{top:62%;right:24%;width:20%;height:6%;}
+
+/* CONTENT */
+
+.content{padding:20px;}
+
+.section{
+display:flex;
+align-items:center;
+margin-bottom:40px;
+}
+
+.section img{
+width:120px;
+margin-right:20px;
+}
+
+h2{margin:0;font-size:26px;}
+
+p{color:#444;line-height:1.4;}
+
+.btn{
+color:#ff2b00;
+font-weight:bold;
+text-decoration:none;
+display:inline-block;
+margin-top:10px;
+font-size:18px;
+}
+
+.center{text-align:center;margin-top:40px;}
+.center img{width:260px;}
+
+/* RESTO */
+
+.restaurants{
+background:#fff3ef;
+padding:30px 20px;
+}
+
+.restaurants img{
+width:100%;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.red-btn{
+background:#eb1700;
+color:white;
+border:none;
+padding:14px 25px;
+border-radius:25px;
+font-size:16px;
+font-weight:bold;
+margin-top:20px;
+cursor:pointer;
+}
+
+/* TABS */
+
+.tabs{
+display:flex;
+border-bottom:2px solid #eee;
+margin-bottom:20px;
+}
+
+.tab{
+flex:1;
+text-align:center;
+padding:10px;
+cursor:pointer;
+color:#999;
+}
+
+.tab.active{
+color:black;
+border-bottom:3px solid black;
+font-weight:bold;
+}
+
+.list{display:none;}
+.list.active{display:block;}
+
+.list div{
+padding:8px 0;
+font-size:18px;
+border-bottom:1px solid #f0f0f0;
+}
+
+/* FOOTER */
+
+.footer{
+background:#111;
+color:white;
+padding:50px 20px;
+text-align:center;
+}
+
+.social img{width:40px;margin:10px;}
+.app img{width:180px;margin:12px auto;display:block;}
+
+.small{
+font-size:13px;
+opacity:.6;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="promo-container">
+
+<img class="promo" src="promo.jpg">
+
+<div class="zone login1" onclick="goLogin()"></div>
+<div class="zone open" onclick="openApp()"></div>
+<div class="zone search" onclick="searchFood()"></div>
+<div class="zone login2" onclick="goLogin()"></div>
+<div class="zone location" onclick="geo()"></div>
+
+</div>
+
+<div class="content">
+
+<div class="section">
+<img src="livreur.png">
+<div>
+<h2>Devenez un Livreur</h2>
+<p>Gagnez de l'argent selon vos horaires.</p>
+<a class="btn" onclick="alert('Inscription livreur')">Commencer</a>
+</div>
+</div>
+
+<div class="section">
+<img src="merchant.png">
+<div>
+<h2>Devenez marchand</h2>
+<p>0% commission pendant 15 jours.</p>
+<a class="btn" onclick="alert('Inscription marchand')">S'inscrire</a>
+</div>
+</div>
+
+</div>
+
+<div class="restaurants">
+<img src="restaurants.jpg">
+<h2>Tout livré à domicile</h2>
+<button class="red-btn" onclick="searchFood()">Trouver restaurants</button>
+</div>
+
+<div style="padding:20px">
+
+<div class="tabs">
+<div class="tab active" onclick="showTab(0)">Quartiers</div>
+<div class="tab" onclick="showTab(1)">Cuisines</div>
+<div class="tab" onclick="showTab(2)">Chaînes</div>
+</div>
+
+<div class="list active">
+<div>Ouaga 2000</div><div>Koulouba</div><div>Cissin</div>
+</div>
+
+<div class="list">
+<div>Pizza</div><div>Sushi</div><div>Burger</div>
+</div>
+
+<div class="list">
+<div>McDonald's</div><div>Starbucks</div><div>Burger King</div>
+</div>
+
+</div>
+
+<div class="footer">
+
+<div class="social">
+<img src="facebook.png">
+<img src="whatsapp.png">
+<img src="tiktok.png">
+</div>
+
+<div class="app">
+<img src="appstore.png">
+<img src="googleplay.png">
+</div>
+
+<div class="small">© 2026 Hilton Local</div>
+
+</div>
+
+<script>
+
+function goLogin(){
+ window.location.href="login.html";
+}
+
+function openApp(){
+ alert("Application mobile bientôt");
+}
+
+function searchFood(){
+ alert("Recherche restaurants");
+}
+
+function geo(){
+ alert("GPS bientôt actif");
+}
+
+function showTab(i){
+ let t=document.querySelectorAll('.tab');
+ let l=document.querySelectorAll('.list');
+
+ t.forEach(x=>x.classList.remove('active'));
+ l.forEach(x=>x.classList.remove('active'));
+
+ t[i].classList.add('active');
+ l[i].classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
